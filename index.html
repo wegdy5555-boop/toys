@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عالم الألعاب</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Tahoma,Arial,sans-serif;background:#fff8f0;color:#333}
+header{background:#ff7a00;color:#fff;text-align:center;padding:24px 12px}
+header h1{font-size:2rem}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:12px;background:#ffe3c2}
+nav button{border:0;background:#fff;padding:8px 16px;border-radius:20px;font-size:1rem;cursor:pointer}
+nav button.active{background:#ff7a00;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;padding:16px;max-width:1100px;margin:auto}
+.card{background:#fff;border-radius:12px;box-shadow:0 2px 8px #0002;overflow:hidden;text-align:center}
+.card img{width:100%;height:180px;object-fit:cover;background:#eee}
+.card h3{margin:10px 8px 4px}
+.card p{color:#ff7a00;font-weight:bold;margin-bottom:10px}
+.card a{display:block;background:#25d366;color:#fff;text-decoration:none;padding:10px;margin:0 10px 12px;border-radius:8px}
+footer{text-align:center;padding:20px;font-size:.9rem}
+</style>
+</head>
+<body>
+<header>
+<h1>عالم الألعاب</h1>
+<p>ألعاب أطفال بالدفع عند الاستلام</p>
+</header>
+<nav id="tabs"></nav>
+<div class="grid" id="list"></div>
+<footer>الدفع عند الاستلام: كاش أو تحويل مصرفي<br>للطلب والاستفسار واتساب: 0915022228</footer>
+<script>
+const phone="218915022228";
+const products=[
+{n:"سيارة شحن للأطفال",p:"450 د.ل",c:"سيارات شحن",i:""},
+{n:"سيارة جيب شحن",p:"600 د.ل",c:"سيارات شحن",i:""},
+{n:"دراجة نارية شحن",p:"350 د.ل",c:"دراجات",i:""},
+{n:"بسكليت شحن",p:"300 د.ل",c:"دراجات",i:""},
+{n:"مطبخ خشبي كبير",p:"250 د.ل",c:"مطابخ",i:""},
+{n:"مطبخ أطفال بلاستيك",p:"120 د.ل",c:"مطابخ",i:""},
+{n:"لعبة تركيب",p:"60 د.ل",c:"ألعاب أخرى",i:""}
+];
+const cats=["الكل","سيارات شحن","دراجات","مطابخ","ألعاب أخرى"];
+const tabs=document.getElementById("tabs");
+const list=document.getElementById("list");
+function show(c){
+ tabs.querySelectorAll("button").forEach(b=>b.classList.toggle("active",b.textContent===c));
+ list.innerHTML="";
+ products.filter(x=>c==="الكل"||x.c===c).forEach(x=>{
+  const msg=encodeURIComponent("السلام عليكم، نبي نطلب: "+x.n);
+  list.innerHTML+=`<div class="card"><img src="${x.i}" alt="${x.n}"><h3>${x.n}</h3><p>${x.p}</p><a href="https://wa.me/${phone}?text=${msg}" target="_blank">اطلب عبر واتساب</a></div>`;
+ });
+}
+cats.forEach(c=>{const b=document.createElement("button");b.textContent=c;b.onclick=()=>show(c);tabs.appendChild(b)});
+show("الكل");
+</script>
+</body>
+</html>
